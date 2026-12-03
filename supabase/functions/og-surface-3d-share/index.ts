@@ -6,7 +6,13 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
+// SUPABASE_PUBLISHABLE_KEYS is a JSON object keyed by key name. The legacy
+// anon key stops working once legacy API keys are disabled.
+function publishableKey(): string {
+  const keys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}");
+  return keys.default ?? Object.values(keys)[0] ??
+    Deno.env.get("SUPABASE_ANON_KEY")!;
+}
 const DEPLOY_ORIGIN = "https://3d-surface-chart.dataviz.jp";
 const DEFAULT_OG_IMAGE = `${DEPLOY_ORIGIN}/images/og-default.png`;
 const SHARE_TABLE = "surface_3d_shares";
@@ -15,7 +21,7 @@ const BOT_UA_PATTERN =
   /Twitterbot|facebookexternalhit|Facebot|LinkedInBot|Slackbot|Discordbot|LINE|Googlebot|bingbot/i;
 const SHARE_ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabase = createClient(SUPABASE_URL, publishableKey());
 
 function escapeToAsciiHtml(str: string): string {
   let result = "";
