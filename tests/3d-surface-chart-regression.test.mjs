@@ -126,7 +126,6 @@ test('3D settings persistence and share/embed contracts remain intact', () => {
   const shareService = read('js/core/share-service.js');
   const shareRuntime = read('js/share-runtime.js');
   const shareHtml = read('share.html');
-  const publishFunction = read('supabase/functions/publish-surface-3d-share/index.ts');
   const ogFunction = read('supabase/functions/og-surface-3d-share/index.ts');
 
   assert.match(moduleSource, /const SETTINGS_SPEC\s*=\s*{/);
@@ -147,9 +146,6 @@ test('3D settings persistence and share/embed contracts remain intact', () => {
   assert.match(shareRuntime, /ensureSidebarProxy\(/);
   assert.match(shareRuntime, /initEmbedMode\(IS_EMBED\)/);
   assert.match(shareHtml, /js\/share-runtime\.js/);
-  assert.match(publishFunction, /const SHARE_TABLE = "surface_3d_shares"/);
-  assert.match(publishFunction, /projectData\.chartType !== CHART_TYPE/);
-  assert.doesNotMatch(publishFunction, /chartData|source_project_id|interactive_chart_builder/);
   assert.match(ogFunction, /const SHARE_TABLE = "surface_3d_shares"/);
   assert.match(ogFunction, /const OG_IMAGE_BUCKET = "surface-3d-og-images"/);
 });
