@@ -78,10 +78,7 @@ Deno.serve(async (req) => {
   }
 
   const { data: share } = await supabase
-    .from(SHARE_TABLE)
-    .select("title")
-    .eq("id", id)
-    .single();
+    .rpc("get_public_share", { p_table: SHARE_TABLE, p_id: id });
 
   const ogTitle = escapeToAsciiHtml(
     share?.title || "3D Surface Chart",

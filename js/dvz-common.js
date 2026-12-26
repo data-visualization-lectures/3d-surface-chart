@@ -522,15 +522,6 @@ function initSidebarTabs(defaultTabId = 'tab-data') {
 const DVZ_SUPABASE_URL = 'https://vebhoeiltxspsurqoxvl.supabase.co';
 const DVZ_SUPABASE_ANON_KEY = 'sb_publishable_sAjwbAhC0jnIRjNa34QuTA_CcksMYQG';
 
-let _dvzShareSupabase = null;
-
-function dvzGetShareSupabase() {
-  if (!_dvzShareSupabase && window.supabase) {
-    _dvzShareSupabase = window.supabase.createClient(DVZ_SUPABASE_URL, DVZ_SUPABASE_ANON_KEY);
-  }
-  return _dvzShareSupabase;
-}
-
 function dvzNormalizeSavedProjectMeta(meta) {
   const project = meta?.project && typeof meta.project === 'object' ? meta.project : null;
   return {
