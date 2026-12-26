@@ -88,7 +88,8 @@
 
     async uploadOgImage(shareId, title, context = {}) {
       try {
-        const sb = dvzGetShareSupabase?.();
+        // Only the member who created the share may write its image, so use the logged-in client.
+        const sb = window.datavizSupabase;
         if (!sb) return false;
 
         const entry = context.currentChartId && context.getRegistryEntry?.(context.currentChartId);
